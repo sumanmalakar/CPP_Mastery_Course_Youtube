@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+class Student
+{
+public:
+    int *marks;
+
+    Student(int m)
+    {
+        marks = new int;
+        *marks = m;
+    }
+};
+int main()
+{
+    Student s1(90);
+    Student s2 = s1;
+
+    cout << "Before changes : \n";
+    cout << "s1.marks = " << *s1.marks << endl;
+    cout << "s2.marks = " << *s2.marks << endl;
+
+    *s2.marks = 50;
+
+    cout << "After changes : \n";
+    cout << "s1.marks = " << *s1.marks << endl;
+    cout << "s2.marks = " << *s2.marks << endl;
+
+    return 0;
+}
